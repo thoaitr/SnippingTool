@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Số phiên bản. Mỗi lần phát hành bản mới, tăng số này lên 1 rồi chạy build-installer.ps1.
+       Số 1 tạo ra SnippingTool_v01.exe, số 2 tạo ra SnippingTool_v02.exe... -->
+  <PropertyGroup>
+    <ReleaseNumber>1</ReleaseNumber>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SnippingTool</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationIcon>Assets\SnippingTool.ico</ApplicationIcon>
+
+    <!-- Tên hiện ra là "Snipping Tool". File chạy có tên khác SnippingTool.exe của Windows,
+         để hai app không bị nhầm với nhau. -->
+    <AssemblyName>SnippingToolApp</AssemblyName>
+    <AssemblyTitle>Snipping Tool</AssemblyTitle>
+    <Product>Snipping Tool</Product>
+    <Version>$(ReleaseNumber).0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <!-- Dùng .NET đi kèm trong thư mục "dotnet" cạnh app, nên máy người dùng không cần cài .NET.
+         Nếu không có thư mục đó (ví dụ khi chạy thử từ mã nguồn) thì dùng .NET đã cài trên máy. -->
+    <AppHostDotNetSearch>AppRelative;EnvironmentVariable;Global</AppHostDotNetSearch>
+    <AppHostRelativeDotNet>dotnet</AppHostRelativeDotNet>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Tesseract" Version="5.2.0" />
+    <EmbeddedResource Include="Assets\SnippingTool.ico" LogicalName="SnippingTool.ico" />
+  </ItemGroup>
+
+  <!-- Dữ liệu OCR tiếng Việt và tiếng Anh, được chép vào cạnh file .exe. -->
+  <ItemGroup>
+    <None Update="tessdata\*.traineddata" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
