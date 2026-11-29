@@ -54,6 +54,12 @@ File cài nằm trong thư mục `Installer`, bên cạnh thư mục mã nguồn
 
 Để phát hành bản mới, tăng `<ReleaseNumber>` trong `SnippingTool.csproj` lên 1 rồi chạy lại lệnh trên. Không đổi `AppGuid` trong `installer\SnippingTool.iss`, nếu không bản mới sẽ không cập nhật được bản cũ.
 
+## Giấy phép
+
+Mã nguồn của app dùng [giấy phép MIT](LICENSE). Bạn được dùng, sửa và chia sẻ, miễn là giữ lại thông tin bản quyền và nội dung giấy phép.
+
+Giấy phép này không áp dụng cho các thành phần bên thứ ba dưới đây. Mỗi thành phần có giấy phép riêng.
+
 ## Thành phần bên thứ ba
 
 App dùng Tesseract OCR, Leptonica và .NET. Xem chi tiết trong [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
